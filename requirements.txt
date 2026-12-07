@@ -1,0 +1,16 @@
+# Versions used for the reported Kaggle runs (Python 3.13). Other recent versions also work;
+# tiny floating-point differences between library versions can move MAP@12 slightly (see README).
+polars==1.35.2
+lightgbm==4.6.0
+implicit==0.7.3
+numpy==2.1.3
+optuna>=3.6
+scikit-learn>=1.4
+scipy>=1.11
+matplotlib>=3.8
+# running notebooks and tests
+jupyter>=1.0
+nbconvert>=7.0
+nbformat>=5.9
+pandas>=2.0        # only used by tools/make_synthetic_hm.py
+pytest>=8.0

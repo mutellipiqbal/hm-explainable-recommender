@@ -1,0 +1,23 @@
+# H&M data is not redistributed: download it from Kaggle (see README)
+data/
+*.csv
+!results/**/*.csv
+# local run outputs (committed results live in results/week*/)
+results_week3/
+results_week4/
+results_week6/
+.smoke/
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+# Word lock files
+~$*.docx
+
+# parquet cache written by the Week 3 notebook
+cache/
+*.parquet

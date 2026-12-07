@@ -1,0 +1,1646 @@
+{
+  "config": {
+    "HAS_IMPLICIT": true,
+    "ON_KAGGLE": true,
+    "K": 12,
+    "CV_WEEKS": [
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "TEST_WEEK": 0,
+    "TRAIN_WEEKS": 3,
+    "WINDOW_WEEKS": 12,
+    "ACTIVE_WEEKS": 4,
+    "FILL_WEEKS": 4,
+    "HALF_LIFE_DAYS": 7,
+    "N_V1": {
+      "buy": 20,
+      "bt": 20,
+      "mf": 20,
+      "pop": 12
+    },
+    "N_V2": {
+      "buy": 20,
+      "bt": 30,
+      "mf": 30,
+      "pop": 12,
+      "new": 12,
+      "txt": 12
+    },
+    "NEW_DAYS": 14,
+    "MAX_BASKET": 30,
+    "SEED_ITEMS": 10,
+    "MF_FACTORS": 64,
+    "MF_ITERS": 15,
+    "MF_ALPHA": 40.0,
+    "TEXT_DIMS": 64,
+    "NEG_FRAC": 0.15,
+    "SEED": 42,
+    "SEEDS": [
+      42,
+      7,
+      2026
+    ],
+    "TUNED_PARAMS": {
+      "learning_rate": 0.060460325273011775,
+      "num_leaves": 27,
+      "min_data_in_leaf": 409,
+      "feature_fraction": 0.794274118089102,
+      "bagging_fraction": 0.970783385793859,
+      "bagging_freq": 1,
+      "lambda_l2": 2.444211859282637
+    },
+    "TUNED_ROUNDS": 219,
+    "WEEK4_NO_AGE_MAP": 0.027340439636383315,
+    "WEEK4_BLEND_MAP": 0.022920836857338627,
+    "N_BOOT": 1000,
+    "DISCOVERY_SLOTS": 2,
+    "AGE_GROUPS": [
+      [
+        0,
+        24,
+        "16-24"
+      ],
+      [
+        25,
+        34,
+        "25-34"
+      ],
+      [
+        35,
+        49,
+        "35-49"
+      ],
+      [
+        50,
+        200,
+        "50+"
+      ]
+    ],
+    "HISTORY_BUCKETS": [
+      [
+        0,
+        0,
+        "0"
+      ],
+      [
+        1,
+        2,
+        "1-2"
+      ],
+      [
+        3,
+        9,
+        "3-9"
+      ],
+      [
+        10,
+        1000000000,
+        "10+"
+      ]
+    ],
+    "DATA_DIR": "/kaggle/input/competitions/h-and-m-personalized-fashion-recommendations"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "polars": "1.35.2",
+    "lightgbm": "4.6.0",
+    "implicit": "0.7.3",
+    "numpy": "2.1.3",
+    "mf_method": "ALS (implicit)",
+    "on_kaggle": true,
+    "cpu_count": 4
+  },
+  "data_checks": [
+    {
+      "check": "No missing values in transaction keys",
+      "status": "PASS",
+      "detail": "nulls=0"
+    },
+    {
+      "check": "Customer IDs unique",
+      "status": "PASS",
+      "detail": "1371980"
+    },
+    {
+      "check": "Article IDs unique",
+      "status": "PASS",
+      "detail": "105542"
+    },
+    {
+      "check": "Every transaction maps to a known customer and article",
+      "status": "PASS",
+      "detail": "unknown customers=0, articles=0"
+    },
+    {
+      "check": "All prices positive",
+      "status": "PASS",
+      "detail": "min=1.694915226835292e-05"
+    },
+    {
+      "check": "Date range ends on the test week's last day",
+      "status": "PASS",
+      "detail": "2018-09-20 to 2020-09-22"
+    },
+    {
+      "check": "No missing calendar days",
+      "status": "PASS",
+      "detail": "734 of 734 days present"
+    },
+    {
+      "check": "Row counts match the published dataset",
+      "status": "PASS",
+      "detail": "31,788,324 / 1,371,980 / 105,542"
+    }
+  ],
+  "last_stage": "complete",
+  "runtime_minutes": 37.2,
+  "candidate_recall": {
+    "-4": {
+      "v1": 0.06722841979854868,
+      "v2": 0.08317556590490631,
+      "buy_again": 0.025231235784685366,
+      "bought_together": 0.021076573161485975,
+      "bought_together_30": 0.026218997075706706,
+      "matrix_factorization": 0.025933066175674212,
+      "matrix_factorization_30": 0.032656774612801906,
+      "popularity": 0.01665764107007473,
+      "new_arrivals": 0.012256038124120005,
+      "text_similarity": 0.006987977905339543
+    },
+    "-3": {
+      "v1": 0.0614840186227329,
+      "v2": 0.08134121298575078,
+      "buy_again": 0.0217304406439578,
+      "bought_together": 0.018360164908375526,
+      "bought_together_30": 0.022945307478876992,
+      "matrix_factorization": 0.021318953490194848,
+      "matrix_factorization_30": 0.027020989763767184,
+      "popularity": 0.01841894878748452,
+      "new_arrivals": 0.013551643597259888,
+      "text_similarity": 0.006387848196510589
+    },
+    "-2": {
+      "v1": 0.06945319522501407,
+      "v2": 0.08472995791224577,
+      "buy_again": 0.02460159446222603,
+      "bought_together": 0.02006098944025807,
+      "bought_together_30": 0.025109839797709956,
+      "matrix_factorization": 0.02339188655628082,
+      "matrix_factorization_30": 0.02923880810168267,
+      "popularity": 0.02232919176390534,
+      "new_arrivals": 0.0102447138284735,
+      "text_similarity": 0.007338054554466259
+    },
+    "-1": {
+      "v1": 0.06930367250230354,
+      "v2": 0.08539774472379448,
+      "buy_again": 0.02678688956166908,
+      "bought_together": 0.02080207099293581,
+      "bought_together_30": 0.02634811987187925,
+      "matrix_factorization": 0.025404765038831118,
+      "matrix_factorization_30": 0.031578254574174014,
+      "popularity": 0.01923127550348822,
+      "new_arrivals": 0.00863937519196174,
+      "text_similarity": 0.007836426659646352
+    },
+    "0": {
+      "v1": 0.07519370414732744,
+      "v2": 0.09633740080850427,
+      "buy_again": 0.027249588261715824,
+      "bought_together": 0.021630296451564605,
+      "bought_together_30": 0.027567749663123222,
+      "matrix_factorization": 0.027792334181763738,
+      "matrix_factorization_30": 0.034670235065129514,
+      "popularity": 0.02317899386135649,
+      "new_arrivals": 0.017957403802964515,
+      "text_similarity": 0.00822072915107052
+    }
+  },
+  "candidates_per_customer": {
+    "-4": {
+      "v1": 40.85673630873881,
+      "v2": 70.97683070729506
+    },
+    "-3": {
+      "v1": 40.130449952026716,
+      "v2": 70.81672959266321
+    },
+    "-2": {
+      "v1": 40.06684075861887,
+      "v2": 68.7068792698689
+    },
+    "-1": {
+      "v1": 40.0104694594482,
+      "v2": 70.58402643746788
+    },
+    "0": {
+      "v1": 39.07477096138235,
+      "v2": 67.16441493679694
+    }
+  },
+  "reproducibility": {
+    "week4_no_age_map12": 0.027340439636383315,
+    "rerun_map12": 0.027340439636383315,
+    "abs_difference": 0.0,
+    "week4_blend_map12": 0.022920836857338627,
+    "rerun_blend_map12": 0.022920836857338627,
+    "blend_abs_difference": 0.0,
+    "seed_map12": {
+      "42": 0.02763859414890282,
+      "7": 0.027606296229657594,
+      "2026": 0.027672532694840497
+    },
+    "seed_std": 3.312161884092461e-05,
+    "seed_range": 6.623646518290338e-05
+  },
+  "cv_runs": [
+    {
+      "week": -4,
+      "model": "Rules blend (Week 3)",
+      "map12": 0.02216227339954551,
+      "hit_rate12": 0.09176094953841882,
+      "precision12": 0.009402836584067929,
+      "recall12": 0.04595210330208897,
+      "f1_12": 0.014269704913237613,
+      "ndcg12": 0.03271015583935104,
+      "spend_hit_rate": 0.035684222444161265,
+      "coverage": 0.8055970656160848,
+      "long_tail_share": 0.47876495222229937,
+      "repeat_share_of_hits": 0.6857775590551181,
+      "new_item_recall": 0.011510726518839012,
+      "customers": 72035
+    },
+    {
+      "week": -4,
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.026347985260205216,
+      "hit_rate12": 0.1131533282432151,
+      "precision12": 0.011539529395432777,
+      "recall12": 0.054276374079908755,
+      "f1_12": 0.017384830593051945,
+      "ndcg12": 0.039272563111832234,
+      "spend_hit_rate": 0.043240732607096426,
+      "coverage": 0.5092718380654803,
+      "long_tail_share": 0.23592582309525462,
+      "repeat_share_of_hits": 0.526516290726817,
+      "new_item_recall": 0.02128628087254372,
+      "customers": 72035
+    },
+    {
+      "week": -4,
+      "model": "Ranker v2, seed 42",
+      "map12": 0.025510924680609323,
+      "hit_rate12": 0.10957173596168529,
+      "precision12": 0.011280396103745862,
+      "recall12": 0.05300932319195025,
+      "f1_12": 0.01699095615555463,
+      "ndcg12": 0.03809483090271565,
+      "spend_hit_rate": 0.04194271116533416,
+      "coverage": 0.501290585518272,
+      "long_tail_share": 0.23479095809907222,
+      "repeat_share_of_hits": 0.5376884422110553,
+      "new_item_recall": 0.020317288624481702,
+      "customers": 72035
+    },
+    {
+      "week": -4,
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.02550039800145723,
+      "hit_rate12": 0.10835010758658985,
+      "precision12": 0.011189005344624142,
+      "recall12": 0.052790632868936496,
+      "f1_12": 0.01687203123826612,
+      "ndcg12": 0.03799912070621884,
+      "spend_hit_rate": 0.04168317919151964,
+      "coverage": 0.5306683874473577,
+      "long_tail_share": 0.3234770134888133,
+      "repeat_share_of_hits": 0.5451819685690653,
+      "new_item_recall": 0.019826032089417703,
+      "customers": 72035
+    },
+    {
+      "week": -4,
+      "model": "Ranker v2, seed 7",
+      "map12": 0.025387922076158084,
+      "hit_rate12": 0.10828069688345943,
+      "precision12": 0.01117628004905023,
+      "recall12": 0.05241251043263893,
+      "f1_12": 0.016832806962942964,
+      "ndcg12": 0.03787191859498804,
+      "spend_hit_rate": 0.04143999218769466,
+      "coverage": 0.5032264637956799,
+      "long_tail_share": 0.23747830915527174,
+      "repeat_share_of_hits": 0.5430079701894214,
+      "new_item_recall": 0.01989814314043627,
+      "customers": 72035
+    },
+    {
+      "week": -4,
+      "model": "Ranker v2, seed 2026",
+      "map12": 0.025493477631439027,
+      "hit_rate12": 0.11025196085236344,
+      "precision12": 0.0113359246662502,
+      "recall12": 0.05319391053901299,
+      "f1_12": 0.017069643202605164,
+      "ndcg12": 0.038167478104665205,
+      "spend_hit_rate": 0.04214139802242527,
+      "coverage": 0.5030226871349002,
+      "long_tail_share": 0.2389532865967932,
+      "repeat_share_of_hits": 0.5347484437187469,
+      "new_item_recall": 0.02054714259960339,
+      "customers": 72035
+    },
+    {
+      "week": -3,
+      "model": "Rules blend (Week 3)",
+      "map12": 0.019887601550503543,
+      "hit_rate12": 0.08278818237324462,
+      "precision12": 0.008328868287374513,
+      "recall12": 0.041922818129203995,
+      "f1_12": 0.01273442234783035,
+      "ndcg12": 0.029391080724947418,
+      "spend_hit_rate": 0.032258383518955346,
+      "coverage": 0.8243362831858407,
+      "long_tail_share": 0.47285252057036287,
+      "repeat_share_of_hits": 0.6689938910360305,
+      "new_item_recall": 0.01078522971929967,
+      "customers": 80253
+    },
+    {
+      "week": -3,
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.023988680170636566,
+      "hit_rate12": 0.10758476318642293,
+      "precision12": 0.010747261784606185,
+      "recall12": 0.05239110107663709,
+      "f1_12": 0.016321017389656994,
+      "ndcg12": 0.03633076106632221,
+      "spend_hit_rate": 0.04220111650276978,
+      "coverage": 0.5107556160653506,
+      "long_tail_share": 0.17909610855668948,
+      "repeat_share_of_hits": 0.4826086956521739,
+      "new_item_recall": 0.021753259942316285,
+      "customers": 80253
+    },
+    {
+      "week": -3,
+      "model": "Ranker v2, seed 42",
+      "map12": 0.024236781271239915,
+      "hit_rate12": 0.10969060346653707,
+      "precision12": 0.010990243355388582,
+      "recall12": 0.05368798522790492,
+      "f1_12": 0.01669486791025309,
+      "ndcg12": 0.03681496223986709,
+      "spend_hit_rate": 0.04303776506639687,
+      "coverage": 0.5104152484683459,
+      "long_tail_share": 0.18159134237972413,
+      "repeat_share_of_hits": 0.4710884353741497,
+      "new_item_recall": 0.02274038266238778,
+      "customers": 80253
+    },
+    {
+      "week": -3,
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.02415559121063957,
+      "hit_rate12": 0.1075349208129291,
+      "precision12": 0.010802296072005616,
+      "recall12": 0.052786762505913645,
+      "f1_12": 0.016411671285250454,
+      "ndcg12": 0.036505075991693864,
+      "spend_hit_rate": 0.04244515633256305,
+      "coverage": 0.5531654186521443,
+      "long_tail_share": 0.2742690823603687,
+      "repeat_share_of_hits": 0.48514851485148514,
+      "new_item_recall": 0.021757322175732216,
+      "customers": 80253
+    },
+    {
+      "week": -3,
+      "model": "Ranker v2, seed 7",
+      "map12": 0.02451874580053599,
+      "hit_rate12": 0.11043823906894447,
+      "precision12": 0.011088889719595112,
+      "recall12": 0.054075510422720734,
+      "f1_12": 0.016834660275628546,
+      "ndcg12": 0.03720920939942722,
+      "spend_hit_rate": 0.04347945446948644,
+      "coverage": 0.505786249149081,
+      "long_tail_share": 0.18543128190431096,
+      "repeat_share_of_hits": 0.46755314167993256,
+      "new_item_recall": 0.023097859202989804,
+      "customers": 80253
+    },
+    {
+      "week": -3,
+      "model": "Ranker v2, seed 2026",
+      "map12": 0.024297719461305777,
+      "hit_rate12": 0.11027625135508953,
+      "precision12": 0.011069160446753807,
+      "recall12": 0.05414884440830318,
+      "f1_12": 0.016817101078111598,
+      "ndcg12": 0.03699254036022586,
+      "spend_hit_rate": 0.04331682835289063,
+      "coverage": 0.5082709326072158,
+      "long_tail_share": 0.18280417346807387,
+      "repeat_share_of_hits": 0.4698874296435272,
+      "new_item_recall": 0.022955681033432183,
+      "customers": 80253
+    },
+    {
+      "week": -2,
+      "model": "Rules blend (Week 3)",
+      "map12": 0.023573316099975247,
+      "hit_rate12": 0.0923874337263591,
+      "precision12": 0.009397008783730313,
+      "recall12": 0.04923264183613057,
+      "f1_12": 0.014503081324903017,
+      "ndcg12": 0.034339001473582785,
+      "spend_hit_rate": 0.03911224004058174,
+      "coverage": 0.8192812243782455,
+      "long_tail_share": 0.47780657329007414,
+      "repeat_share_of_hits": 0.6687719298245614,
+      "new_item_recall": 0.012373350110757212,
+      "customers": 75822
+    },
+    {
+      "week": -2,
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.028547459564906726,
+      "hit_rate12": 0.12211495344359156,
+      "precision12": 0.012290847862977324,
+      "recall12": 0.06210389075341407,
+      "f1_12": 0.018805787224749956,
+      "ndcg12": 0.04267655214123767,
+      "spend_hit_rate": 0.05214729252468187,
+      "coverage": 0.4647103033615742,
+      "long_tail_share": 0.13593020495370736,
+      "repeat_share_of_hits": 0.4759009210408656,
+      "new_item_recall": 0.02560741701947317,
+      "customers": 75822
+    },
+    {
+      "week": -2,
+      "model": "Ranker v2, seed 42",
+      "map12": 0.030272477097662637,
+      "hit_rate12": 0.12650681860146132,
+      "precision12": 0.01281400297187272,
+      "recall12": 0.06412122988921107,
+      "f1_12": 0.01957290419414228,
+      "ndcg12": 0.04499970874079207,
+      "spend_hit_rate": 0.05373924786329826,
+      "coverage": 0.47222601803771524,
+      "long_tail_share": 0.15061591622484238,
+      "repeat_share_of_hits": 0.45758641392915345,
+      "new_item_recall": 0.02763031995071632,
+      "customers": 75822
+    },
+    {
+      "week": -2,
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.03019388339262386,
+      "hit_rate12": 0.12409327108227164,
+      "precision12": 0.012584298312714865,
+      "recall12": 0.06326994359579276,
+      "f1_12": 0.0192381328596834,
+      "ndcg12": 0.04467680691016679,
+      "spend_hit_rate": 0.05262751089272933,
+      "coverage": 0.5360754304454769,
+      "long_tail_share": 0.24980986169361574,
+      "repeat_share_of_hits": 0.47397379912663756,
+      "new_item_recall": 0.026315214589368183,
+      "customers": 75822
+    },
+    {
+      "week": -2,
+      "model": "Ranker v2, seed 7",
+      "map12": 0.030021055019277352,
+      "hit_rate12": 0.1259924560154045,
+      "precision12": 0.012797516991550385,
+      "recall12": 0.06389867806524155,
+      "f1_12": 0.019528614762085367,
+      "ndcg12": 0.04470596469701323,
+      "spend_hit_rate": 0.05362906585052091,
+      "coverage": 0.4697321672588139,
+      "long_tail_share": 0.15002242093323837,
+      "repeat_share_of_hits": 0.4595499828237719,
+      "new_item_recall": 0.027494877205859865,
+      "customers": 75822
+    },
+    {
+      "week": -2,
+      "model": "Ranker v2, seed 2026",
+      "map12": 0.03005120369109215,
+      "hit_rate12": 0.12636174197462477,
+      "precision12": 0.012781031011228051,
+      "recall12": 0.06399834567980671,
+      "f1_12": 0.019526277656483876,
+      "ndcg12": 0.04474977204652483,
+      "spend_hit_rate": 0.053702208207060856,
+      "coverage": 0.4677507515714676,
+      "long_tail_share": 0.14979601347014498,
+      "repeat_share_of_hits": 0.4595408031645025,
+      "new_item_recall": 0.027459924239445297,
+      "customers": 75822
+    },
+    {
+      "week": -1,
+      "model": "Rules blend (Week 3)",
+      "map12": 0.02606015637933021,
+      "hit_rate12": 0.09784917868895708,
+      "precision12": 0.009991576296995701,
+      "recall12": 0.05237672243821456,
+      "f1_12": 0.015397646559418068,
+      "ndcg12": 0.0373942807084158,
+      "spend_hit_rate": 0.04057022991522182,
+      "coverage": 0.8118040849784821,
+      "long_tail_share": 0.48858055975969306,
+      "repeat_share_of_hits": 0.6855819339895773,
+      "new_item_recall": 0.012399808179762965,
+      "customers": 72019
+    },
+    {
+      "week": -1,
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.030477633549784753,
+      "hit_rate12": 0.1233979921965037,
+      "precision12": 0.012415705114853952,
+      "recall12": 0.06278764743405653,
+      "f1_12": 0.018955832761114833,
+      "ndcg12": 0.04456221646766348,
+      "spend_hit_rate": 0.05141045321037037,
+      "coverage": 0.4788920008197281,
+      "long_tail_share": 0.13406300189301898,
+      "repeat_share_of_hits": 0.50475302889096,
+      "new_item_recall": 0.024269827133429244,
+      "customers": 72019
+    },
+    {
+      "week": -1,
+      "model": "Ranker v2, seed 42",
+      "map12": 0.030534193546099406,
+      "hit_rate12": 0.12478651466973993,
+      "precision12": 0.012573070995154055,
+      "recall12": 0.06324488509032608,
+      "f1_12": 0.01916243594046039,
+      "ndcg12": 0.044766406952303696,
+      "spend_hit_rate": 0.05265394959490482,
+      "coverage": 0.4614386228567525,
+      "long_tail_share": 0.12875421763701245,
+      "repeat_share_of_hits": 0.49300570587152587,
+      "new_item_recall": 0.025160421091091775,
+      "customers": 72019
+    },
+    {
+      "week": -1,
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.03045884424537208,
+      "hit_rate12": 0.12256487871256196,
+      "precision12": 0.012353221603558319,
+      "recall12": 0.062426999738836614,
+      "f1_12": 0.018851923610760643,
+      "ndcg12": 0.04445821374826993,
+      "spend_hit_rate": 0.05144689600161377,
+      "coverage": 0.5408497848213676,
+      "long_tail_share": 0.23254280120523751,
+      "repeat_share_of_hits": 0.5109591607343574,
+      "new_item_recall": 0.023845082322851728,
+      "customers": 72019
+    },
+    {
+      "week": -1,
+      "model": "Ranker v2, seed 7",
+      "map12": 0.030497462022658947,
+      "hit_rate12": 0.12561962815368166,
+      "precision12": 0.012612412465229081,
+      "recall12": 0.06317416957683199,
+      "f1_12": 0.019202521363498117,
+      "ndcg12": 0.044761342881901416,
+      "spend_hit_rate": 0.052786486091916524,
+      "coverage": 0.45921852585559125,
+      "long_tail_share": 0.130308205704976,
+      "repeat_share_of_hits": 0.4905504587155963,
+      "new_item_recall": 0.02536137562512845,
+      "customers": 72019
+    },
+    {
+      "week": -1,
+      "model": "Ranker v2, seed 2026",
+      "map12": 0.03084772999552504,
+      "hit_rate12": 0.12561962815368166,
+      "precision12": 0.012635554506449685,
+      "recall12": 0.06355171186023341,
+      "f1_12": 0.019245998402566057,
+      "ndcg12": 0.04512528383093851,
+      "spend_hit_rate": 0.052935369393731425,
+      "coverage": 0.45494910854566567,
+      "long_tail_share": 0.12625487718518724,
+      "repeat_share_of_hits": 0.48855311355311354,
+      "new_item_recall": 0.025507524377155123,
+      "customers": 72019
+    }
+  ],
+  "cv_summary": [
+    {
+      "model": "Rules blend (Week 3)",
+      "map12": 0.022920836857338627,
+      "hit_rate12": 0.09119643608174491,
+      "precision12": 0.009280072488042114,
+      "recall12": 0.047371071426409526,
+      "f1_12": 0.014226213786347263,
+      "ndcg12": 0.03345862968657426,
+      "spend_hit_rate": 0.03690626897973004,
+      "coverage": 0.8152546645396632,
+      "long_tail_share": 0.47950115146060734,
+      "repeat_share_of_hits": 0.6772813284763218,
+      "new_item_recall": 0.011767278632164715,
+      "map12_std": 0.0025856650446489976,
+      "map12_min": 0.019887601550503543,
+      "map12_max": 0.02606015637933021
+    },
+    {
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.027340439636383315,
+      "hit_rate12": 0.11656275926743333,
+      "precision12": 0.01174833603946756,
+      "recall12": 0.05788975333600411,
+      "f1_12": 0.017866866992143432,
+      "ndcg12": 0.040710523196763895,
+      "spend_hit_rate": 0.047249898711229615,
+      "coverage": 0.4909074395780333,
+      "long_tail_share": 0.17125378462466762,
+      "repeat_share_of_hits": 0.4974447340777041,
+      "new_item_recall": 0.023229196241940604,
+      "map12_std": 0.002799889281332013,
+      "map12_min": 0.023988680170636566,
+      "map12_max": 0.030477633549784753
+    },
+    {
+      "model": "Ranker v2, seed 42",
+      "map12": 0.02763859414890282,
+      "hit_rate12": 0.1176389181748559,
+      "precision12": 0.011914428356540305,
+      "recall12": 0.05851585584984808,
+      "f1_12": 0.018105291050102598,
+      "ndcg12": 0.04116897720891963,
+      "spend_hit_rate": 0.047843418422483526,
+      "coverage": 0.4863426187202714,
+      "long_tail_share": 0.1739381085851628,
+      "repeat_share_of_hits": 0.4898422493464711,
+      "new_item_recall": 0.023962103082169395,
+      "map12_std": 0.003236311865779441,
+      "map12_min": 0.024236781271239915,
+      "map12_max": 0.030534193546099406
+    },
+    {
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.027577179212523187,
+      "hit_rate12": 0.11563579454858813,
+      "precision12": 0.011732205333225736,
+      "recall12": 0.057818584677369875,
+      "f1_12": 0.017843439748490154,
+      "ndcg12": 0.040909804339087356,
+      "spend_hit_rate": 0.04705068560460645,
+      "coverage": 0.5401897553415866,
+      "long_tail_share": 0.2700246896870088,
+      "repeat_share_of_hits": 0.5038158608203864,
+      "new_item_recall": 0.022935912794342456,
+      "map12_std": 0.0032234256509170948,
+      "map12_min": 0.02415559121063957,
+      "map12_max": 0.03045884424537208
+    },
+    {
+      "model": "Ranker v2, seed 7",
+      "map12": 0.027606296229657594,
+      "hit_rate12": 0.11758275503037252,
+      "precision12": 0.011918774806356202,
+      "recall12": 0.058390217124358296,
+      "f1_12": 0.018099650841038747,
+      "ndcg12": 0.041137108893332476,
+      "spend_hit_rate": 0.04783374964990463,
+      "coverage": 0.48449085151479154,
+      "long_tail_share": 0.17581005442444927,
+      "repeat_share_of_hits": 0.49016538835218054,
+      "new_item_recall": 0.0239630637936036,
+      "map12_std": 0.0030899865799034728,
+      "map12_min": 0.02451874580053599,
+      "map12_max": 0.030497462022658947
+    },
+    {
+      "model": "Ranker v2, seed 2026",
+      "map12": 0.027672532694840497,
+      "hit_rate12": 0.11812739558393985,
+      "precision12": 0.011955417657670435,
+      "recall12": 0.05872320312183907,
+      "f1_12": 0.018164755084941673,
+      "ndcg12": 0.0412587685855886,
+      "spend_hit_rate": 0.048023950994027044,
+      "coverage": 0.4834983699648123,
+      "long_tail_share": 0.17445208768004983,
+      "repeat_share_of_hits": 0.48818244751997253,
+      "new_item_recall": 0.024117568062408997,
+      "map12_std": 0.0032597340861518077,
+      "map12_min": 0.024297719461305777,
+      "map12_max": 0.03084772999552504
+    }
+  ],
+  "tests": {
+    "v2_vs_blend": {
+      "mean_a": 0.02284584770943204,
+      "mean_b": 0.027578526934165036,
+      "diff": 0.004732679224732996,
+      "diff_ci95": [
+        0.0045084497782803806,
+        0.0049684562746682
+      ],
+      "lift_pct": 20.71570853892668,
+      "lift_ci95_pct": [
+        19.603309302979394,
+        21.896520110967664
+      ],
+      "p_value_paired_t": 0.0,
+      "n_customer_weeks": 300129
+    },
+    "v1_vs_blend": {
+      "mean_a": 0.02284584770943204,
+      "mean_b": 0.02726372605681318,
+      "diff": 0.004417878347381141,
+      "diff_ci95": [
+        0.0041971065030368924,
+        0.004639853268226678
+      ],
+      "lift_pct": 19.337773776532675,
+      "lift_ci95_pct": [
+        18.29741353989339,
+        20.42381506126753
+      ],
+      "p_value_paired_t": 0.0,
+      "n_customer_weeks": 300129
+    },
+    "v2_vs_v1": {
+      "mean_a": 0.02726372605681318,
+      "mean_b": 0.027578526934165036,
+      "diff": 0.00031480087735185486,
+      "diff_ci95": [
+        0.00018759605995422303,
+        0.0004548302946765838
+      ],
+      "lift_pct": 1.1546509699219332,
+      "lift_ci95_pct": [
+        0.6834348431110304,
+        1.6823239787265594
+      ],
+      "p_value_paired_t": 4.522125067806387e-06,
+      "n_customer_weeks": 300129
+    },
+    "discovery_vs_v2": {
+      "mean_a": 0.027578526934165036,
+      "mean_b": 0.027516354506780114,
+      "diff": -6.217242738492182e-05,
+      "diff_ci95": [
+        -8.070214364883678e-05,
+        -4.4323658953079455e-05
+      ],
+      "lift_pct": -0.22543781084950476,
+      "lift_ci95_pct": [
+        -0.29295600778863423,
+        -0.16127983346349772
+      ],
+      "p_value_paired_t": 4.498272579240858e-11,
+      "n_customer_weeks": 300129
+    }
+  },
+  "ab_simulation": {
+    "arm_a_customers": 149827,
+    "arm_b_customers": 150302,
+    "arm_a_map12": 0.02304028717006598,
+    "arm_b_map12": 0.027352813833342347,
+    "map_lift_pct": 18.717330350288396,
+    "welch_t": 10.014092816545931,
+    "welch_p": 1.333079683396842e-23,
+    "arm_a_hit_rate": 0.09181923151367911,
+    "arm_b_hit_rate": 0.11639233010871446,
+    "hit_rate_diff": 0.024573098595035342,
+    "hit_rate_diff_ci95": [
+      0.022389852046625754,
+      0.02675634514344493
+    ],
+    "z_hit_rate": 22.038484752362134,
+    "p_hit_rate": 0.0,
+    "n_per_arm_for_5pct_map_lift": 152780,
+    "n_per_arm_for_5pct_hit_lift": 63495,
+    "weekly_buyers_avg": 75032.25
+  },
+  "selected_model": "v2",
+  "test_week": [
+    {
+      "model": "Rules blend (Week 3)",
+      "map12": 0.026390066712667987,
+      "hit_rate12": 0.10074799953612432,
+      "precision12": 0.010270497506668213,
+      "recall12": 0.05482928823242647,
+      "f1_12": 0.015871406994759304,
+      "ndcg12": 0.03807039193328344,
+      "spend_hit_rate": 0.044259172848780295,
+      "coverage": 0.7990623599572546,
+      "long_tail_share": 0.4672750202945611,
+      "repeat_share_of_hits": 0.6586685485768055,
+      "new_item_recall": 0.014136031292165755,
+      "customers": 68984
+    },
+    {
+      "model": "Ranker v1 (Week 4 production)",
+      "map12": 0.03185556154320909,
+      "hit_rate12": 0.12908790444160964,
+      "precision12": 0.013024759364490317,
+      "recall12": 0.06717239986356231,
+      "f1_12": 0.019976242441468443,
+      "ndcg12": 0.04679000257746637,
+      "spend_hit_rate": 0.05702928981580013,
+      "coverage": 0.4773001482298597,
+      "long_tail_share": 0.15382552475936448,
+      "repeat_share_of_hits": 0.48330550918196996,
+      "new_item_recall": 0.027137088328275473,
+      "customers": 68984
+    },
+    {
+      "model": "Ranker v2",
+      "map12": 0.032088560775529074,
+      "hit_rate12": 0.1301751130696973,
+      "precision12": 0.013424610537709226,
+      "recall12": 0.06746687256992714,
+      "f1_12": 0.02046633258983667,
+      "ndcg12": 0.04720919380361432,
+      "spend_hit_rate": 0.059502553088648984,
+      "coverage": 0.46223585783722293,
+      "long_tail_share": 0.1596734991688894,
+      "repeat_share_of_hits": 0.46477098893188157,
+      "new_item_recall": 0.028973505901379017,
+      "customers": 68984
+    },
+    {
+      "model": "Ranker v2 + discovery slots",
+      "map12": 0.031940757074604025,
+      "hit_rate12": 0.12713092891105185,
+      "precision12": 0.013054959604159415,
+      "recall12": 0.06610947288456448,
+      "f1_12": 0.01993293963866225,
+      "ndcg12": 0.04668811967322363,
+      "spend_hit_rate": 0.05764033539946387,
+      "coverage": 0.5171843221069323,
+      "long_tail_share": 0.25480425412656077,
+      "repeat_share_of_hits": 0.4808920144350884,
+      "new_item_recall": 0.02732706255997584,
+      "customers": 68984
+    }
+  ],
+  "error_analysis": {
+    "purchases": 951981,
+    "outcomes": [
+      {
+        "outcome": "1 hit (in top 12)",
+        "len": 42860,
+        "share": 0.04502190694982358
+      },
+      {
+        "outcome": "2 ranked too low",
+        "len": 36730,
+        "share": 0.038582702806043395
+      },
+      {
+        "outcome": "3 not retrieved: new to catalog",
+        "len": 39278,
+        "share": 0.04125922681229983
+      },
+      {
+        "outcome": "4 not retrieved: inactive item",
+        "len": 6565,
+        "share": 0.00689614603652804
+      },
+      {
+        "outcome": "5 not retrieved: customer has no 12-week history",
+        "len": 237501,
+        "share": 0.24948081947013648
+      },
+      {
+        "outcome": "6 not retrieved: no source proposed it",
+        "len": 589047,
+        "share": 0.6187591979251686
+      }
+    ],
+    "by_item_status": [
+      {
+        "item_status": "established",
+        "purchases": 749917,
+        "recall_top12": 0.05074428236724864,
+        "candidate_recall": 0.08805774505711965,
+        "share_of_purchases": 0.7877436629512564
+      },
+      {
+        "item_status": "recent launch (first sold <=14 days ago)",
+        "purchases": 156221,
+        "recall_top12": 0.030764109818782366,
+        "candidate_recall": 0.08676170297207161,
+        "share_of_purchases": 0.16410096419991577
+      },
+      {
+        "item_status": "new to catalog (first sold this week)",
+        "purchases": 39278,
+        "recall_top12": 0.0,
+        "candidate_recall": 0.0,
+        "share_of_purchases": 0.04125922681229983
+      },
+      {
+        "item_status": "inactive (no sales in last 4 weeks)",
+        "purchases": 6565,
+        "recall_top12": 0.0,
+        "candidate_recall": 0.0,
+        "share_of_purchases": 0.00689614603652804
+      }
+    ],
+    "by_repeat": [
+      {
+        "repeat": false,
+        "purchases": 915884,
+        "recall_top12": 0.0239539068266287,
+        "candidate_recall": 0.05899655414877867,
+        "share_of_purchases": 0.9620822264309897
+      },
+      {
+        "repeat": true,
+        "purchases": 36097,
+        "recall_top12": 0.5795772501869961,
+        "candidate_recall": 0.7079812726819403,
+        "share_of_purchases": 0.037917773569010306
+      }
+    ],
+    "by_history": [
+      {
+        "history": "10+",
+        "purchases": 784106,
+        "recall_top12": 0.04705868849364754,
+        "candidate_recall": 0.08991003767347783,
+        "share_of_purchases": 0.8236571948389726
+      },
+      {
+        "history": "3-9",
+        "purchases": 80298,
+        "recall_top12": 0.046489327255971505,
+        "candidate_recall": 0.0740865276843757,
+        "share_of_purchases": 0.0843483220778566
+      },
+      {
+        "history": "0",
+        "purchases": 66801,
+        "recall_top12": 0.018712294726126854,
+        "candidate_recall": 0.02543375099175162,
+        "share_of_purchases": 0.07017051810907991
+      },
+      {
+        "history": "1-2",
+        "purchases": 20776,
+        "recall_top12": 0.047073546399691954,
+        "candidate_recall": 0.06945514054678475,
+        "share_of_purchases": 0.021823964974090868
+      }
+    ],
+    "by_age": [
+      {
+        "age_group": "25-34",
+        "purchases": 333144,
+        "recall_top12": 0.042227985495761594,
+        "candidate_recall": 0.08085692673438513,
+        "share_of_purchases": 0.3499481607300986
+      },
+      {
+        "age_group": "16-24",
+        "purchases": 236490,
+        "recall_top12": 0.04349866801978942,
+        "candidate_recall": 0.08168632923167998,
+        "share_of_purchases": 0.2484188234849225
+      },
+      {
+        "age_group": "35-49",
+        "purchases": 193910,
+        "recall_top12": 0.044314372647104326,
+        "candidate_recall": 0.08162549636429271,
+        "share_of_purchases": 0.20369104005226996
+      },
+      {
+        "age_group": "50+",
+        "purchases": 184767,
+        "recall_top12": 0.05273668999334297,
+        "candidate_recall": 0.09326881964853032,
+        "share_of_purchases": 0.1940868567755029
+      },
+      {
+        "age_group": "unknown",
+        "purchases": 3670,
+        "recall_top12": 0.04577656675749319,
+        "candidate_recall": 0.07465940054495913,
+        "share_of_purchases": 0.0038551189572060785
+      }
+    ],
+    "by_department": [
+      {
+        "department_name": "Knitwear",
+        "purchases": 77204,
+        "recall_top12": 0.08573389979793793,
+        "candidate_recall": 0.1561318066421429,
+        "share_of_purchases": 0.08109825721311664
+      },
+      {
+        "department_name": "Trouser",
+        "purchases": 52739,
+        "recall_top12": 0.09107112383625021,
+        "candidate_recall": 0.14361288609947098,
+        "share_of_purchases": 0.05539921490029738
+      },
+      {
+        "department_name": "Blouse",
+        "purchases": 52287,
+        "recall_top12": 0.03932143745099164,
+        "candidate_recall": 0.09321628703119322,
+        "share_of_purchases": 0.05492441550829271
+      },
+      {
+        "department_name": "Jersey Basic",
+        "purchases": 46275,
+        "recall_top12": 0.05242571582928147,
+        "candidate_recall": 0.09471636952998379,
+        "share_of_purchases": 0.04860916341817746
+      },
+      {
+        "department_name": "Basic 1",
+        "purchases": 44756,
+        "recall_top12": 0.03525784252390741,
+        "candidate_recall": 0.0777325945124676,
+        "share_of_purchases": 0.047013543337524596
+      },
+      {
+        "department_name": "Jersey",
+        "purchases": 42184,
+        "recall_top12": 0.04025222833301726,
+        "candidate_recall": 0.07476768443011568,
+        "share_of_purchases": 0.044311808744082075
+      },
+      {
+        "department_name": "Trousers",
+        "purchases": 31356,
+        "recall_top12": 0.1254943232555173,
+        "candidate_recall": 0.2056703661181273,
+        "share_of_purchases": 0.03293763215862502
+      },
+      {
+        "department_name": "Ladies Sport Bras",
+        "purchases": 30927,
+        "recall_top12": 0.033013224690399974,
+        "candidate_recall": 0.06622045461894138,
+        "share_of_purchases": 0.03248699291267368
+      },
+      {
+        "department_name": "Jersey fancy",
+        "purchases": 30825,
+        "recall_top12": 0.027445255474452555,
+        "candidate_recall": 0.05914030819140308,
+        "share_of_purchases": 0.032379847917132804
+      },
+      {
+        "department_name": "Denim Trousers",
+        "purchases": 29539,
+        "recall_top12": 0.04732726226344832,
+        "candidate_recall": 0.10535224618301228,
+        "share_of_purchases": 0.031028980620411543
+      },
+      {
+        "department_name": "Dress",
+        "purchases": 24725,
+        "recall_top12": 0.04796764408493428,
+        "candidate_recall": 0.09261880687563195,
+        "share_of_purchases": 0.025972157007335232
+      },
+      {
+        "department_name": "Expressive Lingerie",
+        "purchases": 24678,
+        "recall_top12": 0.03241753788799741,
+        "candidate_recall": 0.06641543074803469,
+        "share_of_purchases": 0.02592278627409581
+      },
+      {
+        "department_name": "Swimwear",
+        "purchases": 23042,
+        "recall_top12": 0.053163787865636664,
+        "candidate_recall": 0.1331915632323583,
+        "share_of_purchases": 0.024204264580910753
+      },
+      {
+        "department_name": "Tops Knitwear",
+        "purchases": 22903,
+        "recall_top12": 0.012181810243199582,
+        "candidate_recall": 0.018905820198227306,
+        "share_of_purchases": 0.02405825326345799
+      },
+      {
+        "department_name": "Casual Lingerie",
+        "purchases": 20853,
+        "recall_top12": 0.03534263655109576,
+        "candidate_recall": 0.0634441087613293,
+        "share_of_purchases": 0.021904848941312904
+      },
+      {
+        "department_name": "Ladies Sport Bottoms",
+        "purchases": 20782,
+        "recall_top12": 0.09166586469059763,
+        "candidate_recall": 0.16846309306130305,
+        "share_of_purchases": 0.02183026762088739
+      },
+      {
+        "department_name": "Loungewear",
+        "purchases": 18364,
+        "recall_top12": 0.029895447614898714,
+        "candidate_recall": 0.05755826617294707,
+        "share_of_purchases": 0.019290300961888947
+      },
+      {
+        "department_name": "Outwear",
+        "purchases": 16466,
+        "recall_top12": 0.0371674966597838,
+        "candidate_recall": 0.04463743471395603,
+        "share_of_purchases": 0.017296563691922423
+      },
+      {
+        "department_name": "Dresses",
+        "purchases": 14872,
+        "recall_top12": 0.030325443786982247,
+        "candidate_recall": 0.07309037116729425,
+        "share_of_purchases": 0.015622160526313026
+      },
+      {
+        "department_name": "Tops Fancy Jersey",
+        "purchases": 13148,
+        "recall_top12": 0.013918466686948586,
+        "candidate_recall": 0.02859750532400365,
+        "share_of_purchases": 0.013811200013445647
+      },
+      {
+        "department_name": "Jewellery",
+        "purchases": 12903,
+        "recall_top12": 0.0045725800201503524,
+        "candidate_recall": 0.011005192590870341,
+        "share_of_purchases": 0.01355384193592099
+      },
+      {
+        "department_name": "Suit jacket",
+        "purchases": 12792,
+        "recall_top12": 0.049562226391494685,
+        "candidate_recall": 0.10928705440900563,
+        "share_of_purchases": 0.01343724297018533
+      },
+      {
+        "department_name": "Tops Woven",
+        "purchases": 12048,
+        "recall_top12": 0.01402722443559097,
+        "candidate_recall": 0.02498339973439575,
+        "share_of_purchases": 0.012655714767416577
+      },
+      {
+        "department_name": "Clean Lingerie",
+        "purchases": 11909,
+        "recall_top12": 0.041313292467881436,
+        "candidate_recall": 0.08438995717524561,
+        "share_of_purchases": 0.012509703449963813
+      },
+      {
+        "department_name": "Heavy Basic Jersey",
+        "purchases": 11426,
+        "recall_top12": 0.04349728688955015,
+        "candidate_recall": 0.06458953264484509,
+        "share_of_purchases": 0.012002340382843776
+      },
+      {
+        "department_name": "Skirt",
+        "purchases": 9494,
+        "recall_top12": 0.04118390562460501,
+        "candidate_recall": 0.08521171266062777,
+        "share_of_purchases": 0.009972888114363627
+      },
+      {
+        "department_name": "Suit",
+        "purchases": 9114,
+        "recall_top12": 0.029734474434935265,
+        "candidate_recall": 0.04630239192451174,
+        "share_of_purchases": 0.009573720483917221
+      },
+      {
+        "department_name": "Light Basic Jersey",
+        "purchases": 8540,
+        "recall_top12": 0.03653395784543326,
+        "candidate_recall": 0.07751756440281031,
+        "share_of_purchases": 0.008970767273716597
+      },
+      {
+        "department_name": "Hair Accessories",
+        "purchases": 8347,
+        "recall_top12": 0.007787228944530969,
+        "candidate_recall": 0.023601293878040015,
+        "share_of_purchases": 0.008768032135095133
+      },
+      {
+        "department_name": "Tights basic",
+        "purchases": 7742,
+        "recall_top12": 0.024670627744768792,
+        "candidate_recall": 0.032808059932833894,
+        "share_of_purchases": 0.008132515249779145
+      },
+      {
+        "department_name": "Bags",
+        "purchases": 7394,
+        "recall_top12": 0.007573708412226129,
+        "candidate_recall": 0.014335948065999459,
+        "share_of_purchases": 0.007766961735580858
+      },
+      {
+        "department_name": "Boots",
+        "purchases": 7241,
+        "recall_top12": 0.020301063389034663,
+        "candidate_recall": 0.022648805413616902,
+        "share_of_purchases": 0.007606244242269541
+      },
+      {
+        "department_name": "Shopbasket Socks",
+        "purchases": 7237,
+        "recall_top12": 0.07171479894984109,
+        "candidate_recall": 0.1285062871355534,
+        "share_of_purchases": 0.0076020424777385265
+      },
+      {
+        "department_name": "Nightwear",
+        "purchases": 7200,
+        "recall_top12": 0.01861111111111111,
+        "candidate_recall": 0.027777777777777776,
+        "share_of_purchases": 0.007563176155826639
+      },
+      {
+        "department_name": "Jersey Fancy",
+        "purchases": 7121,
+        "recall_top12": 0.011374806909141975,
+        "candidate_recall": 0.020924027524224127,
+        "share_of_purchases": 0.007480191306339097
+      },
+      {
+        "department_name": "Outdoor/Blazers",
+        "purchases": 6832,
+        "recall_top12": 0.02268735362997658,
+        "candidate_recall": 0.02663934426229508,
+        "share_of_purchases": 0.007176613818973278
+      },
+      {
+        "department_name": "Skirts",
+        "purchases": 6682,
+        "recall_top12": 0.0342711762945226,
+        "candidate_recall": 0.05103262496258605,
+        "share_of_purchases": 0.007019047649060223
+      },
+      {
+        "department_name": "Belts",
+        "purchases": 6266,
+        "recall_top12": 0.01962974784551548,
+        "candidate_recall": 0.03287583785509097,
+        "share_of_purchases": 0.006582064137834684
+      },
+      {
+        "department_name": "Woven bottoms",
+        "purchases": 6167,
+        "recall_top12": 0.08140100535106211,
+        "candidate_recall": 0.1298848710880493,
+        "share_of_purchases": 0.006478070465692067
+      },
+      {
+        "department_name": "Blouse & Dress",
+        "purchases": 5815,
+        "recall_top12": 0.027515047291487533,
+        "candidate_recall": 0.04264832330180567,
+        "share_of_purchases": 0.006108315186962765
+      },
+      {
+        "department_name": "Shorts",
+        "purchases": 5146,
+        "recall_top12": 0.037504858142246404,
+        "candidate_recall": 0.0973571706179557,
+        "share_of_purchases": 0.00540557006915054
+      },
+      {
+        "department_name": "Denim Other Garments",
+        "purchases": 4810,
+        "recall_top12": 0.03762993762993763,
+        "candidate_recall": 0.06361746361746362,
+        "share_of_purchases": 0.005052621848545297
+      }
+    ],
+    "per_week": [
+      {
+        "week": -4,
+        "recall_top12": 0.04224412433661865,
+        "candidate_recall": 0.08317556590490631,
+        "share_new_or_inactive": 0.1898884436261237
+      },
+      {
+        "week": -3,
+        "recall_top12": 0.041477905099305566,
+        "candidate_recall": 0.08134121298575078,
+        "share_new_or_inactive": 0.22051400623892903
+      },
+      {
+        "week": -2,
+        "recall_top12": 0.04897216831741391,
+        "candidate_recall": 0.08472995791224577,
+        "share_new_or_inactive": 0.21263556709258466
+      },
+      {
+        "week": -1,
+        "recall_top12": 0.047676714492562854,
+        "candidate_recall": 0.08539774472379448,
+        "share_new_or_inactive": 0.22526874643499628
+      }
+    ],
+    "zero_hit": {
+      "share_customers_no_hit": 0.8824672057681864,
+      "by_items_bought": [
+        {
+          "bought": "1",
+          "no_hit_share": 0.9175381708076535,
+          "customers": 93134
+        },
+        {
+          "bought": "2-3",
+          "no_hit_share": 0.8919851741022851,
+          "customers": 117632
+        },
+        {
+          "bought": "4+",
+          "no_hit_share": 0.8333874198493784,
+          "customers": 89363
+        }
+      ]
+    },
+    "examples": [
+      {
+        "week": -4,
+        "bought": [
+          "Skirt",
+          "Trousers",
+          "Blouse",
+          "Blouse",
+          "Hoodie",
+          "Hoodie"
+        ],
+        "outcomes": [
+          "2 ranked too low",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it"
+        ],
+        "recommended_top6": [
+          "Trousers",
+          "Blouse",
+          "Blouse",
+          "Blouse",
+          "Bodysuit",
+          "Belt"
+        ]
+      },
+      {
+        "week": -4,
+        "bought": [
+          "Sweater",
+          "Leggings/Tights",
+          "Dress",
+          "Blouse",
+          "Skirt",
+          "Trousers",
+          "Backpack",
+          "Jacket",
+          "Jacket",
+          "Bra",
+          "Skirt",
+          "Trousers",
+          "Shirt",
+          "T-shirt"
+        ],
+        "outcomes": [
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it"
+        ],
+        "recommended_top6": [
+          "Trousers",
+          "Shorts",
+          "Bra",
+          "Dress",
+          "Dress",
+          "Sweater"
+        ]
+      },
+      {
+        "week": -4,
+        "bought": [
+          "Trousers",
+          "Dress",
+          "Vest top"
+        ],
+        "outcomes": [
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it",
+          "6 not retrieved: no source proposed it"
+        ],
+        "recommended_top6": [
+          "Shirt",
+          "Shirt",
+          "Vest top",
+          "Vest top",
+          "Vest top",
+          "Trousers"
+        ]
+      }
+    ]
+  },
+  "rebuild_check": {
+    "week": -1,
+    "identical": true,
+    "rows": 5083391,
+    "digest_stored": "a1fa170f43d7bb07",
+    "digest_rebuilt": "a1fa170f43d7bb07"
+  },
+  "explanations": {
+    "scope": "top-12 items shown to 5,000 random customers, week -1, ranker v2",
+    "reasons_before": [
+      {
+        "reason": "Trending this week",
+        "len": 41987,
+        "share": 0.6997833333333333
+      },
+      {
+        "reason": "You bought this before",
+        "len": 8516,
+        "share": 0.14193333333333333
+      },
+      {
+        "reason": "Often bought together with your recent items",
+        "len": 6214,
+        "share": 0.10356666666666667
+      },
+      {
+        "reason": "Popular with shoppers like you",
+        "len": 3222,
+        "share": 0.0537
+      },
+      {
+        "reason": "Similar to items you bought",
+        "len": 50,
+        "share": 0.0008333333333333334
+      },
+      {
+        "reason": "Fits your usual price range",
+        "len": 9,
+        "share": 0.00015
+      },
+      {
+        "reason": "Matches your shopping profile",
+        "len": 2,
+        "share": 3.3333333333333335e-05
+      }
+    ],
+    "reasons_after": [
+      {
+        "reason": "Trending this week",
+        "len": 41987,
+        "share": 0.6997833333333333
+      },
+      {
+        "reason": "You bought this before",
+        "len": 8516,
+        "share": 0.14193333333333333
+      },
+      {
+        "reason": "Often bought together with your recent items",
+        "len": 6214,
+        "share": 0.10356666666666667
+      },
+      {
+        "reason": "Popular with shoppers like you",
+        "len": 3222,
+        "share": 0.053700000000000005
+      },
+      {
+        "reason": "Similar to items you bought",
+        "len": 50,
+        "share": 0.0008333333333333334
+      },
+      {
+        "reason": "Fits your usual price range",
+        "len": 9,
+        "share": 0.00015000000000000001
+      },
+      {
+        "reason": "Popular in this product category",
+        "len": 1,
+        "share": 1.6666666666666667e-05
+      },
+      {
+        "reason": "Shoppers often buy this again",
+        "len": 1,
+        "share": 1.6666666666666667e-05
+      }
+    ],
+    "generic_share_before": 3.3333333333333335e-05,
+    "generic_share_after": 0.0,
+    "customer_only_feature_top_share": 0.0,
+    "faithfulness_before": {
+      "items_tested": 60000,
+      "score_dropped_share": 0.9734666666666667,
+      "fell_out_of_top12_share": 0.8721
+    },
+    "faithfulness_after": {
+      "items_tested": 60000,
+      "score_dropped_share": 0.9734666666666667,
+      "fell_out_of_top12_share": 0.8721
+    },
+    "shap_top15_v2": [
+      [
+        "i_sales_1w",
+        0.41327615202798834
+      ],
+      [
+        "x_mf_score",
+        0.2832595428295469
+      ],
+      [
+        "i_trend",
+        0.25835042380758966
+      ],
+      [
+        "i_sales_12w",
+        0.20101987095267185
+      ],
+      [
+        "ba_days_since",
+        0.13770834035139115
+      ],
+      [
+        "bt2_rank",
+        0.12216663377707895
+      ],
+      [
+        "c_days_since_last",
+        0.1152983932475153
+      ],
+      [
+        "i_sales_4w",
+        0.09942479040970234
+      ],
+      [
+        "i_age_days",
+        0.09235669757448774
+      ],
+      [
+        "x_price_ratio",
+        0.08681953762155126
+      ],
+      [
+        "i_buyers_4w",
+        0.07208181340838081
+      ],
+      [
+        "ba_rank",
+        0.07070346480824183
+      ],
+      [
+        "product_group_name_code",
+        0.0613798333854365
+      ],
+      [
+        "i_price_4w",
+        0.05947672201990721
+      ],
+      [
+        "x_text_sim",
+        0.04884141232248576
+      ]
+    ]
+  }
+}
