@@ -1,8 +1,5 @@
 # Explainable Two-Stage Hybrid Recommender for E-commerce
 
-**MSAI-699 Capstone · University of the Cumberlands · Fall 2026**
-Author: **Yikebali Mutalipu** · Instructor: Dr. Gamini Bulumulle
-
 This project builds and tests a recommender that picks the 12 products each customer should see, explains every pick in plain language, and is cheap enough to run daily. It uses 31.8 million real purchases from the [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations) dataset on Kaggle.
 
 ![System overview](reports/figures/system_overview.png)
